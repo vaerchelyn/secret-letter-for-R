@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Letter 💌</title>
+  <link rel="stylesheet" href="style.css"> <!-- kalau kamu pisah CSS-nya -->
+  <style>
+    /* Masukkan CSS kamu di sini kalau mau 1 file */
+    /* (paste semua CSS yang kamu kirim di atas ke sini) */
+  </style>
+</head>
+<body>
+  <div class="bubbles" id="bubbles"></div>
+
+  <div class="scene">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="heart-seal">💌</div>
+    </div>
+  </div>
+
+  <div class="letter" id="letter" style="display: none;">
+    <h1>Love Letter to “R”</h1>
+    <p>From the moment I met you, I thought maybe God finally sent me the one.  
+    But now I realize, maybe you were just the lesson.</p>
+
+    <p>You lied. You cheated. You made me question my worth while I was busy trying to prove it.  
+    You made me look into the mirror and wonder what was wrong with me —  
+    when all this time, it was never me who wasn’t enough.</p>
+
+    <p>I loved you through every pain you caused, through every “sorry” that meant nothing.  
+    I stayed when I should’ve left, I believed when you gave me reasons not to.  
+    I fought for someone who kept choosing others. And now, I’m done.</p>
+
+    <p>I’m tired of bleeding for a love that only leaves scars.  
+    Tired of being the only one trying to fix something you keep breaking.  
+    We’ve gone too far, and I can’t keep pretending this is love.</p>
+
+    <p>Maybe one day you’ll understand what it feels like to love someone so much you lose yourself trying to keep them.  
+    But I’m done losing me.</p>
+
+    <p>If I could hold onto anything from us, it wouldn’t be the pain, or the lies —  
+    it’d be “Killua”, the little spark of hope that still reminds me love can be pure again.</p>
+
+    <p>This is where I stop trying. Goodbye, R.</p>
+  </div>
+
+  <script>
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const bubblesContainer = document.getElementById("bubbles");
+
+    // Klik amplop -> buka flap dulu, baru keluar surat
+    envelope.addEventListener("click", () => {
+      envelope.classList.add("open");
+      setTimeout(() => {
+        letter.style.display = "block";
+      }, 900); // delay biar flap kebuka dulu baru surat muncul
+    });
+
+    // Generate bubbles (bisa dipecahin)
+    for (let i = 0; i < 25; i++) {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+      const size = Math.random() * 40 + 20 + "px";
+      bubble.style.width = size;
+      bubble.style.height = size;
+      bubble.style.left = Math.random() * 100 + "%";
+      bubble.style.animationDuration = 5 + Math.random() * 5 + "s";
+      bubble.addEventListener("click", () => {
+        bubble.classList.add("pop");
+        setTimeout(() => bubble.remove(), 300);
+      });
+      bubblesContainer.appendChild(bubble);
+    }
+  </script>
+</body>
+</html>
